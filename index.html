@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To'y tabrigi ✨</title>
+    <style>
+        @import url('https://googleapis.com');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .envelope-wrapper {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 2px solid #f0e6d2;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .envelope-wrapper.hidden {
+            display: none;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .seal {
+            width: 75px;
+            height: 75px;
+            background: radial-gradient(circle at 30% 30%, #e74c3c, #c0392b);
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: bold;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 30px;
+            box-shadow: 0 6px 15px rgba(192, 57, 43, 0.4);
+            border: 3px dashed #f5b7b1;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, #d4af37, #b5952f);
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .open-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .card-wrapper {
+            display: none;
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            background: #fffdf9;
+            border-radius: 20px;
+            padding: 35px 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            border: 2px solid #e6d5b8;
+            text-align: center;
+            overflow: hidden;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-wrapper.active {
+            display: block;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .bg-illustration {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 95%;
+            height: auto;
+            opacity: 0.25;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .top-tag {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #b5952f;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            color: #d4af37;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .card-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: #2c3e50;
+            margin-bottom: 18px;
+        }
+
+        .message-text {
+            font-size: 15.5px;
+            line-height: 1.75;
+            color: #2c3e50;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.65);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .divider {
+            color: #b5952f;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: #2c3e50;
+            color: #fff;
+            border: none;
+            padding: 10px 28px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .close-btn:hover {
+            background: #1a252f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="envelope">
+        <h1 class="title">To'y tabrigi ✨</h1>
+        <p class="subtitle">A special message for you</p>
+        <div class="seal">B</div>
+        <button class="open-btn" onclick="openCard()">Xatni ochish</button>
+    </div>
+
+    <div class="card-wrapper" id="card">
+        <svg class="bg-illustration" viewBox="0 0 500 320" xmlns="http://w3.org">
+            <path d="M235 70 C235 60, 220 60, 220 72 C220 82, 235 92, 235 92 C235 92, 250 82, 250 72 C250 60, 235 60, 235 70 Z" fill="#e74c3c"/>
+            <path d="M265 45 C265 38, 254 38, 254 47 C254 54, 265 62, 265 62 C265 62, 276 54, 276 47 C276 38, 265 38, 265 45 Z" fill="#e74c3c"/>
+            
+            <g transform="translate(270, 95)">
+                <rect x="25" y="110" width="16" height="55" rx="6" fill="#ecf0f1" stroke="#2c3e50" stroke-width="4"/>
+                <rect x="115" y="110" width="16" height="55" rx="6" fill="#ecf0f1" stroke="#2c3e50" stroke-width="4"/>
+                <rect x="10" y="35" width="140" height="90" rx="45" fill="#ffffff" stroke="#2c3e50" stroke-width="4"/>
+                <ellipse cx="60" cy="65" rx="22" ry="16" fill="#2c3e50"/>
+                <ellipse cx="105" cy="90" rx="18" ry="14" fill="#2c3e50"/>
+                <path d="M12 65 Q-10 85 0 115" fill="none" stroke="#2c3e50" stroke-width="4" stroke-linecap="round"/>
+                <ellipse cx="0" cy="118" rx="6" ry="10" fill="#2c3e50"/>
+                <circle cx="145" cy="45" r="32" fill="#ffffff" stroke="#2c3e50" stroke-width="4"/>
+                <ellipse cx="155" cy="58" rx="20" ry="14" fill="#f5b7b1" stroke="#2c3e50" stroke-width="3"/>
+                <path d="M130 18 Q125 0 138 10" fill="#f1c40f" stroke="#2c3e50" stroke-width="3"/>
+                <path d="M160 18 Q165 0 152 10" fill="#f1c40f" stroke="#2c3e50" stroke-width="3"/>
+                <circle cx="152" cy="36" r="4" fill="#2c3e50"/>
+                <ellipse cx="166" cy="46" rx="6" ry="3" fill="#ff7675"/>
+            </g>
+
+            <g transform="translate(45, 90)">
+                <rect x="30" y="115" width="18" height="55" rx="6" fill="#795548" stroke="#2c3e50" stroke-width="4"/>
+                <rect x="115" y="115" width="18" height="55" rx="6" fill="#795548" stroke="#2c3e50" stroke-width="4"/>
+                <rect x="15" y="35" width="140" height="95" rx="45" fill="#8d6e63" stroke="#2c3e50" stroke-width="4"/>
+                <circle cx="155" cy="55" r="36" fill="#795548" stroke="#2c3e50" stroke-width="4"/>
+                <path d="M135 24 Q120 -5 148 15" fill="#f5f6fa" stroke="#2c3e50" stroke-width="3"/>
+                <path d="M170 24 Q185 -5 160 15" fill="#f5f6fa" stroke="#2c3e50" stroke-width="3"/>
+                <ellipse cx="195" cy="65" rx="18" ry="14" fill="#d7ccc8" stroke="#2c3e50" stroke-width="3"/>
+                <path d="M208 58 Q222 55 215 65 Q222 75 208 72" fill="#e17055" stroke="#2c3e50" stroke-width="3"/>
+                <path d="M158 42 Q166 36 174 42" fill="none" stroke="#2c3e50" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M225 50 Q235 45 230 35" fill="none" stroke="#7f8c8d" stroke-width="2.5" stroke-dasharray="4,4"/>
+                <path d="M232 62 Q242 57 237 47" fill="none" stroke="#7f8c8d" stroke-width="2.5" stroke-dasharray="4,4"/>
+            </g>
+        </svg>
+
+        <div class="card-content">
+            <div class="top-tag">✧ WITH LOVE & BEST WISHES ✧</div>
+            <div class="stars">✧ ✦ ✧</div>
+            <h2 class="card-heading">To'yingiz muborak bo'lsin!</h2>
+            
+            <p class="message-text">
+                Hurmatli do'stim Biloliddin! To'yingiz muborak bo'lsin! Baxtli-saodatli, qo'sha qarib yuringlar! <br><br>
+                Endi bo'ydoqlik yaylovlari bilan xayrlashib, oila degan katta fermaga boshliq bo'lding. Lekin nima bo'lishidan qat'i nazar, seni o'rning har doim biz uchun <strong>Mol</strong> bo'lib qolaveradi. Tabriklayman, mening mol o'rtog'im! 😄🥂🐄
+            </p>
+
+            <div class="divider">❦ ✨ ❦</div>
+            <button class="close-btn" onclick="closeCard()">YOPISH</button>
+        </div>
+    </div>
+
+    <script>
+        function openCard() {
+            document.getElementById('envelope').classList.add('hidden');
+            document.getElementById('card').classList.add('active');
+        }
+
+        function closeCard() {
+            document.getElementById('card').classList.remove('active');
+            document.getElementById('envelope').classList.remove('hidden');
+        }
+    </script>
+</body>
+  </html>
+      
