@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biloliddin uchun hazil tabrik</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow: hidden;
+      background: #87dcff;
+    }
+
+    .scene-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .scene {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transform-origin: center center;
+      animation: bgDrift 12s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes bgDrift {
+      0% {
+        transform: scale(1.03) translate(0%, 0%);
+      }
+      50% {
+        transform: scale(1.1) translate(-1.8%, -1%);
+      }
+      100% {
+        transform: scale(1.06) translate(1.8%, 0.8%);
+      }
+    }
+
+    .bull-head {
+      transform-box: fill-box;
+      transform-origin: 85% 50%;
+      animation: sniffMove 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes sniffMove {
+      0% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+      100% {
+        transform: translate(-10px, -4px) rotate(-5deg);
+      }
+    }
+
+    .sniff-lines {
+      animation: sniffFade 1.8s ease-in-out infinite;
+    }
+
+    @keyframes sniffFade {
+      0%, 100% {
+        opacity: 0.25;
+        transform: translateX(0px);
+      }
+      50% {
+        opacity: 0.95;
+        transform: translateX(-6px);
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 540px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      padding: 26px 22px;
+      color: #162218;
+      box-shadow: 0 16px 40px rgba(24, 58, 22, 0.22);
+      text-align: center;
+      line-height: 1.62;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #ffe159;
+      color: #2b2100;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin-bottom: 14px;
+      color: #103b19;
+    }
+
+    p {
+      font-size: 15.5px;
+      margin-bottom: 12px;
+      color: #1b261d;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: #c24900;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene-wrap" aria-hidden="true">
+    <svg class="scene" viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#69d2ff" />
+          <stop offset="58%" stop-color="#d8f6ff" />
+          <stop offset="100%" stop-color="#fff8d6" />
+        </linearGradient>
+        <linearGradient id="meadowBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8be04e" />
+          <stop offset="100%" stop-color="#58b832" />
+        </linearGradient>
+        <linearGradient id="meadowFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#76d43f" />
+          <stop offset="100%" stop-color="#3e9a24" />
+        </linearGradient>
+      </defs>
+
+      <!-- Osmon va quyosh -->
+      <rect width="800" height="1200" fill="url(#sky)" />
+      <circle cx="650" cy="145" r="68" fill="#ffe45e" />
+      <circle cx="650" cy="145" r="95" fill="#ffe45e" opacity="0.28" />
+
+      <!-- Bulutlar -->
+      <g fill="#ffffff" opacity="0.92">
+        <ellipse cx="170" cy="145" rx="72" ry="28" />
+        <ellipse cx="220" cy="130" rx="52" ry="26" />
+        <ellipse cx="120" cy="140" rx="44" ry="22" />
+        <ellipse cx="445" cy="195" rx="64" ry="24" />
+        <ellipse cx="490" cy="180" rx="42" ry="22" />
+      </g>
+
+      <!-- Yorqin yaylov -->
+      <path d="M0 780 Q240 700 480 765 T800 740 L800 1200 L0 1200 Z" fill="url(#meadowBack)" />
+      <path d="M0 875 Q300 820 560 885 T800 865 L800 1200 L0 1200 Z" fill="url(#meadowFront)" />
+
+      <!-- Sigir (chap tomonda, oldinga qarab turibdi) -->
+      <g transform="translate(95, 825)">
+        <!-- Oyoqlar -->
+        <rect x="42" y="135" width="22" height="90" rx="9" fill="#f7f5ef" />
+        <rect x="82" y="142" width="22" height="86" rx="9" fill="#e8e4da" />
+        <rect x="190" y="136" width="22" height="90" rx="9" fill="#f7f5ef" />
+        <rect x="230" y="142" width="22" height="86" rx="9" fill="#e8e4da" />
+        <!-- Tuyoqlar -->
+        <rect x="40" y="216" width="26" height="12" rx="4" fill="#3a2c24" />
+        <rect x="80" y="218" width="26" height="12" rx="4" fill="#3a2c24" />
+        <rect x="188" y="216" width="26" height="12" rx="4" fill="#3a2c24" />
+        <rect x="228" y="218" width="26" height="12" rx="4" fill="#3a2c24" />
+        <!-- Tana -->
+        <rect x="22" y="45" width="248" height="118" rx="54" fill="#fffdf7" stroke="#3b2f26" stroke-width="4" />
+        <!-- Ola dog'lar -->
+        <ellipse cx="95" cy="92" rx="34" ry="26" fill="#47382e" />
+        <ellipse cx="178" cy="116" rx="28" ry="22" fill="#47382e" />
+        <ellipse cx="222" cy="76" rx="24" ry="18" fill="#47382e" />
+        <!-- Dum -->
+        <path d="M268 78 Q305 112 294 162" fill="none" stroke="#3b2f26" stroke-width="7" stroke-linecap="round" />
+        <ellipse cx="294" cy="168" rx="10" ry="16" fill="#47382e" />
+        <!-- Sigir boshi -->
+        <g transform="translate(-52, 28)">
+          <ellipse cx="46" cy="48" rx="42" ry="36" fill="#fffdf7" stroke="#3b2f26" stroke-width="4" />
+          <ellipse cx="18" cy="60" rx="24" ry="18" fill="#ffb8c6" stroke="#3b2f26" stroke-width="3" />
+          <circle cx="12" cy="60" r="3.5" fill="#5e2d39" />
+          <circle cx="25" cy="60" r="3.5" fill="#5e2d39" />
+          <circle cx="42" cy="38" r="5" fill="#1f1712" />
+          <path d="M68 18 Q84 2 92 22" fill="none" stroke="#d9c6a3" stroke-width="8" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <!-- Hid chiziqlari -->
+      <g class="sniff-lines" stroke="#fff9c4" stroke-width="5" stroke-linecap="round" fill="none">
+        <path d="M402 918 Q418 906 432 916" />
+        <path d="M406 936 Q424 926 438 936" />
+      </g>
+
+      <!-- Buqa (o'ng tomonda, labini cho'chaytirib sigir orqasini hidlab turibdi) -->
+      <g transform="translate(442, 818)">
+        <!-- Oyoqlar -->
+        <rect x="44" y="142" width="26" height="94" rx="10" fill="#704224" />
+        <rect x="88" y="148" width="26" height="90" rx="10" fill="#5b341b" />
+        <rect x="200" y="142" width="26" height="94" rx="10" fill="#704224" />
+        <rect x="242" y="148" width="26" height="90" rx="10" fill="#5b341b" />
+        <!-- Tuyoqlar -->
+        <rect x="42" y="226" width="30" height="12" rx="4" fill="#26170e" />
+        <rect x="86" y="228" width="30" height="12" rx="4" fill="#26170e" />
+        <rect x="198" y="226" width="30" height="12" rx="4" fill="#26170e" />
+        <rect x="240" y="228" width="30" height="12" rx="4" fill="#26170e" />
+        <!-- Tana -->
+        <rect x="26" y="36" width="262" height="130" rx="58" fill="#824c29" stroke="#361d0f" stroke-width="4" />
+        <ellipse cx="98" cy="84" rx="58" ry="42" fill="#9a5d34" />
+        <!-- Dum -->
+        <path d="M286 78 Q318 112 312 162" fill="none" stroke="#361d0f" stroke-width="7" stroke-linecap="round" />
+        <ellipse cx="312" cy="168" rx="10" ry="16" fill="#2d190d" />
+        <!-- Buqa boshi (labini cho'chaytirgan) -->
+        <g class="bull-head" transform="translate(-44, 52)">
+          <ellipse cx="64" cy="48" rx="48" ry="40" fill="#824c29" stroke="#361d0f" stroke-width="4" />
+          <!-- Cho'chaygan lab / tumshuq -->
+          <path d="M18 40 Q-14 44 -8 62 Q-2 74 26 68 Z" fill="#f3b6a4" stroke="#361d0f" stroke-width="3.5" />
+          <circle cx="4" cy="54" r="3.5" fill="#472318" />
+          <!-- Burun halqasi -->
+          <circle cx="0" cy="67" r="7" fill="none" stroke="#ffd84d" stroke-width="4" />
+          <!-- Ko'z va shox -->
+          <circle cx="54" cy="36" r="5.5" fill="#1b110a" />
+          <path d="M72 16 Q98 -8 114 14" fill="none" stroke="#f5e6c8" stroke-width="9" stroke-linecap="round" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <main class="card">
+    <div class="badge">To‘ydan keyingi maxsus tabrik</div>
+    <h1>Salom, mening qadrdon <strong>mol</strong> o‘rtog‘im Biloliddin!</h1>
+    <p>
+      Mana, to‘ying ham o‘tib, erkin yaylov davri tugab, rasman o‘z qo‘rangga
+      ko‘chib o‘tding! Endi xohlagan paytingda dalaga chiqib ketish yo‘q —
+      yem-xashak ham, kun tartibi ham endi aniq vaqtida bo‘ladi.
+    </p>
+    <p>
+      Hazil o‘z yo‘liga, oshna: yangi oilangiz mustahkam, uyingiz doim barakaga
+      to‘la bo‘lsin! Qo‘sha qarib, baxtli-saodatli yashanglar, oxuringizdan
+      rizq-nasiba, boshingizdan quvonch arimasin!
+    </p>
+  </main>
+</body>
+  </html>
+  
