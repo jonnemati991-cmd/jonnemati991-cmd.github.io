@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ergashevlar xonadoni — 10 qismli multfilm</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #12100e;
+    color: #fff8ec;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 12px;
+  }
+  .stage-wrap {
+    width: min(96vw, 1280px);
+    aspect-ratio: 16 / 9;
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    border: 2px solid #3c2f21;
+    background: #000;
+  }
+  canvas { width: 100%; height: 100%; display: block; }
+  .controls {
+    width: min(96vw, 1280px);
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  button {
+    background: #2b2219;
+    color: #fff3dc;
+    border: 1px solid #59442e;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  button:hover { background: #463525; }
+  button.active {
+    background: #c97f2d;
+    color: #161009;
+    font-weight: 700;
+    border-color: #f0b15e;
+  }
+</style>
+</head>
+<body>
+<div class="stage-wrap" id="stageWrap">
+  <canvas id="tv" width="1920" height="1080"></canvas>
+</div>
+<div class="controls">
+  <div class="btns" id="epButtons"></div>
+  <div class="btns">
+    <button id="prevLine">Oldingi gap</button>
+    <button id="nextLine">Keyingi gap</button>
+    <button id="playPause">Pauza</button>
+    <button id="fullscreen">To‘liq ekran (TV)</button>
+  </div>
+</div>
+
+<script>
+const EPISODES = [
+  {
+    title: "1-qism: Bir piyola choy va katta duo",
+    sky: ["#ffcf86", "#fff1cf"],
+    lines: [
+      ["Musharrafxon", "Assalomu alaykum, bobojon, buvijon! Xayrli tong!"],
+      ["Oybek bobo", "Shoshma, Temurbek bolam. Nonni avval kattalarga uzatib duo ol."],
+      ["Temurbek", "Uzr, bobojon! Mana, avval sizlar tatib ko‘ringlar."],
+      ["Shiraxon buvi", "Baraka top, o‘g‘lim. Kattaga hurmat qilgan hech kam bo‘lmaydi."],
+      ["Asadbek", "Otajon, onajon, issiq choydan ichinglar, Zarinabonu bilan damladik."],
+      ["Musabiha", "Assa-a-a! (Mitti qo‘lchasini ko‘ksiga qo‘yib jilmayadi — Omin!)"]
+    ]
+  },
+  {
+    title: "2-qism: Qo‘shniga chiqarilgan issiq non",
+    sky: ["#ffc675", "#ffefc4"],
+    lines: [
+      ["Shiraxon buvi", "Tandirdan issiq non uzildi, ustiga qaymoq surtib qo‘ydim."],
+      ["Musharrafxon", "Buvijon, hozir qo‘shni buviga olib chiqib beraman."],
+      ["Temurbek", "Singlim, og‘ir laganni o‘zim ko‘tarib boraman, birga chiqamiz."],
+      ["Zarinabonu", "Musabihamiz ham qo‘shnilarga salom berishni o‘rganyapti."],
+      ["Asadbek", "Qo‘shnidan xabar olish — xonadonimizning eng yaxshi odati."],
+      ["Oybek bobo", "Qo‘shning tinch — o‘zing tinch. Ilohim, mehr-oqibat arimasin!"]
+    ]
+  },
+  {
+    title: "3-qism: Halol mehnatning ta’mi",
+    sky: ["#ffd28e", "#fff4d9"],
+    lines: [
+      ["Asadbek", "Ishdan meva oldim, lekin sotuvchi ortiqcha qaytim berib yuboribdi."],
+      ["Temurbek", "Aka, yuring, hoziroq qaytib borib haqini topshirib kelamiz."],
+      ["Zarinabonu", "Qanday yaxshi, bolamiz ham halollikni ko‘rib o‘sadi."],
+      ["Musharrafxon", "Men mevalarni toza suvda yuvib, so‘riga terib qo‘ydim."],
+      ["Shiraxon buvi", "Halol luqmaning ta’mi ham, barakasi ham boshqacha bo‘ladi."],
+      ["Oybek bobo", "Musabiha qizim, otangdek rostgo‘y va halol inson bo‘lgin!"]
+    ]
+  },
+  {
+    title: "4-qism: Shirin so‘z — jon ozig‘i",
+    sky: ["#ffcb80", "#fff0ce"],
+    lines: [
+      ["Musabiha", "Voy! (Temurbekning chizma qog‘oziga bilmay choy to‘kib yuboradi)"],
+      ["Temurbek", "Eh... mayli, asalim, xafa bo‘lma, qog‘ozni boshqatdan chizaman."],
+      ["Musharrafxon", "Mana sochiq, aka, darhol artib quritib olamiz."],
+      ["Zarinabonu", "Rahmat, Temurbek, jajji qizimizni qo‘rqitmay shirin gapirdingiz."],
+      ["Asadbek", "G‘azabni yenga olgan odam — eng kuchli inson."],
+      ["Oybek bobo", "Shirin so‘z — jon ozig‘i, bolalarim. Baraka topinglar!"]
+    ]
+  },
+  {
+    title: "5-qism: Ona allasi va buvi ertagi",
+    sky: ["#313d6b", "#b87464"],
+    lines: [
+      ["Zarinabonu", "Alla, bolam, alla... Musabiham shirin uxlab qolsin."],
+      ["Shiraxon buvi", "Musharrafxon, bu so‘zana naqshlarini onam qo‘lda tikkanlar."],
+      ["Musharrafxon", "Buvijon, har bir gulida ezgu tilak yashiringan ekan-da!"],
+      ["Temurbek", "Issiq ko‘k choy damlab keldim, bobo, rivoyatingizni boshlang."],
+      ["Asadbek", "Oila jam bo‘lgan oqshomdan fayzliroq dam yo‘q."],
+      ["Oybek bobo", "Ajdodlar merosini asragan xonadonning chirog‘i hech o‘chmaydi."]
+    ]
+  },
+  {
+    title: "6-qism: Kichikka izzat, kattaga hurmat",
+    sky: ["#ffd89c", "#fff5de"],
+    lines: [
+      ["Musharrafxon", "Asadbek aka, shu masalaga tushunmay biroz qiynalyapman."],
+      ["Asadbek", "Qani, singlim, shoshmay birga qadam-baqadam yechib ko‘ramiz."],
+      ["Temurbek", "Daftar-ruchkangni tartiblab qo‘ydim, chalg‘imasdan yozib ol."],
+      ["Zarinabonu", "O‘qishga intilgan qizdan kelajakda zo‘r ustoz chiqadi."],
+      ["Shiraxon buvi", "Ilm izlagan odamning yo‘li doim yorug‘ bo‘ladi, bolam."],
+      ["Oybek bobo", "Bir-biringizga suyanch bo‘lsangiz, har qanday qiyinchilik yengil."]
+    ]
+  },
+  {
+    title: "7-qism: Hovlidagi rayhon hidi",
+    sky: ["#ffcf87", "#fff2d1"],
+    lines: [
+      ["Oybek bobo", "Tongda ariq bo‘yidagi rayhonlarga suv quyish — dilga orom."],
+      ["Temurbek", "Bobo, anor ko‘chatining tagini ham yumshatib qo‘ydim."],
+      ["Musharrafxon", "Men hovlini supurib, darvoza oldiga suv sepib chiqdim."],
+      ["Shiraxon buvi", "Ozoda hovlidan farishta arimaydi, baraka topinglar."],
+      ["Zarinabonu", "Musabiha ham kichik chelakchada gulga suv quymoqchi."],
+      ["Asadbek", "Tabiatni asragan xonadonning havosi ham, ko‘ngli ham toza."]
+    ]
+  },
+  {
+    title: "8-qism: Va’daga vafo",
+    sky: ["#f8be76", "#ffe9be"],
+    lines: [
+      ["Temurbek", "Do‘stimga soat beshda yordam berishga va’da berganman, shoshyapman."],
+      ["Asadbek", "Barakalla, uka, er kishining so‘zi bilan ishi bir bo‘lishi kerak."],
+      ["Musharrafxon", "Yo‘lga issiq somsa o‘rab qo‘ydim, birga tatib ko‘rasizlar."],
+      ["Zarinabonu", "Vaqtida borsangiz, do‘stingizning ishonchi yanada mustahkamlanadi."],
+      ["Shiraxon buvi", "Va’daga vafo — odamgarchilikning eng go‘zal belgisi."],
+      ["Oybek bobo", "Oq yo‘l, bolam, ishingni sidqidildan bajarib qaytgin!"]
+    ]
+  },
+  {
+    title: "9-qism: Tejamkorlik va shukronalik",
+    sky: ["#e8a86b", "#fde1b8"],
+    lines: [
+      ["Musharrafxon", "Kech bo‘ldi, bo‘sh xonalarning chiroqlarini o‘chirib chiqdim."],
+      ["Temurbek", "Jo‘mrakdan tomchilayotgan suvni ham mahkamlab tuzatib qo‘ydim."],
+      ["Shiraxon buvi", "Ushog‘ini ham isrof qilmagan uyning dasturxoni to‘kin bo‘ladi."],
+      ["Asadbek", "Ne’matning qadriga yetish bolalikdan boshlanadi."],
+      ["Zarinabonu", "Har bir kichik yaxshilik uchun shukr aytishni unutmaylik."],
+      ["Oybek bobo", "Boriga shukr qilgan insonning rizqi yanada kengayadi."]
+    ]
+  },
+  {
+    title: "10-qism: Ergashevlar xonadonining oltin qoidasi",
+    sky: ["#2c3a67", "#d18a5c"],
+    lines: [
+      ["Oybek bobo", "Bugun hammamiz bir dasturxon atrofida jam bo‘ldik, shukr."],
+      ["Shiraxon buvi", "Ahillik bor joyda quvonch ham, fayz ham abadiy yashaydi."],
+      ["Asadbek", "Kattaning duosi va kichikning tabassumi — eng katta boyligimiz."],
+      ["Zarinabonu", "Har bir kunimiz mehr, rostgo‘ylik va shirin so‘z bilan o‘tsin."],
+      ["Temurbek", "Shu qadriyatlarni kelajak avlodlarga ham asrab yetkazamiz!"],
+      ["Musharrafxon", "Ergashevlar xonadonidan doimo kulgi va duo sadosi yangrasin!"]
+    ]
+  }
+];
+
+const CAST = [
+  { name: "Oybek bobo",    x: 260,  y: 745, scale: 1.02, coat: "#3b5249", shirt: "#f4ead5", skin: "#e5b892", hat: "doppi", beard: "white" },
+  { name: "Shiraxon buvi", x: 500,  y: 750, scale: 0.98, coat: "#7f3b4a", shirt: "#f7e6cf", skin: "#e8be9a", hat: "scarf", beard: "none" },
+  { name: "Asadbek",       x: 750,  y: 740, scale: 1.05, coat: "#2c4257", shirt: "#eef3f7", skin: "#e2b28a", hat: "hair",  beard: "short" },
+  { name: "Zarinabonu",    x: 990,  y: 750, scale: 0.97, coat: "#2f6b64", shirt: "#f8efe2", skin: "#ecc4a2", hat: "scarf2", beard: "none" },
+  { name: "Temurbek",      x: 1230, y: 745, scale: 1.00, coat: "#6b4423", shirt: "#f5ebd6", skin: "#e0b088", hat: "doppi", beard: "dark" },
+  { name: "Musharrafxon",  x: 1470, y: 755, scale: 0.93, coat: "#b55d4c", shirt: "#fff3e4", skin: "#eec8a8", hat: "braid", beard: "none" },
+  { name: "Musabiha",      x: 1680, y: 790, scale: 0.68, coat: "#d9822b", shirt: "#fff8eb", skin: "#f2cfb1", hat: "ribbon", beard: "none" }
+];
+
+const PILLARS = [140, 560, 1360, 1780];
+const LINE_DURATION = 4200;
+const canvas = document.getElementById("tv");
+const ctx = canvas.getContext("2d");
+const epButtons = document.getElementById("epButtons");
+const playPauseBtn = document.getElementById("playPause");
+const prevLineBtn = document.getElementById("prevLine");
+const nextLineBtn = document.getElementById("nextLine");
+const fullscreenBtn = document.getElementById("fullscreen");
+const stageWrap = document.getElementById("stageWrap");
+
+let epIndex = 0;
+let lineIndex = 0;
+let playing = true;
+let elapsedInLine = 0;
+let lastTime = performance.now();
+
+function buildButtons() {
+  epButtons.innerHTML = "";
+  EPISODES.forEach(function (ep, i) {
+    const btn = document.createElement("button");
+    btn.textContent = (i + 1) + "-qism";
+    if (i === epIndex) btn.classList.add("active");
+    btn.addEventListener("click", function () {
+      epIndex = i;
+      lineIndex = 0;
+      elapsedInLine = 0;
+      updateActiveButton();
+    });
+    epButtons.appendChild(btn);
+  });
+}
+
